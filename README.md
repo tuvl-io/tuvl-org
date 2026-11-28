@@ -2,7 +2,7 @@
 
 The website for [tuvl](https://github.com/tuvl-io/tuvl), the YAML-driven workflow engine for AI agents. It is a single-page React
 app built with Vite and deployed to GitHub Pages at [tuvl.org](https://tuvl.org), with the documentation mirrored at
-[tuvl.org/docs](https://tuvl.org/docs). The documentation itself lives in [tuvl-io/docs](https://github.com/tuvl-io/docs) and is
+[tuvl.org/docs](https://tuvl.org/docs). The documentation itself lives in [tuvl-io/tuvl-docs](https://github.com/tuvl-io/tuvl-docs) and is
 published at [tuvl.dev](https://tuvl.dev).
 
 Maintained by [tuvl.io](https://tuvl.io).
@@ -36,7 +36,7 @@ change them when that release is on PyPI, not before, because the site is live a
 `main` is what is live. A push to `main` runs [`deploy-pages.yml`](.github/workflows/deploy-pages.yml), which:
 
 1. installs with the frozen lockfile and builds the app with Vite;
-2. checks out the `main` branch of [tuvl-io/docs](https://github.com/tuvl-io/docs), builds it with MkDocs and places it under
+2. checks out the `main` branch of [tuvl-io/tuvl-docs](https://github.com/tuvl-io/tuvl-docs), builds it with MkDocs and places it under
    `dist/docs/`, so the docs are served same-origin at `tuvl.org/docs`;
 3. uploads `dist/` as the Pages artifact and deploys it. The build fails if the `CNAME` file did not survive.
 

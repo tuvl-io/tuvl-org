@@ -5,7 +5,7 @@ name: Deploy Portal to GitHub Pages
 #
 # Flow:
 #   1. checkout → pnpm install (frozen) → pnpm build → dist/
-#   2. checkout tuvl-io/docs → mkdocs build → dist/docs/ (runs AFTER the vite
+#   2. checkout tuvl-io/tuvl-docs → mkdocs build → dist/docs/ (runs AFTER the vite
 #      build, which empties dist/). tuvl.dev is the main docs host; /docs is a
 #      same-origin mirror of the same (unversioned) content.
 #   3. dist/ is uploaded as a Pages artefact (vite copies public/CNAME →
@@ -66,17 +66,17 @@ jobs:
           fi
           printf '  ✓ dist/CNAME → '; cat dist/CNAME
 
-      # --- Docs subpage: compile tuvl-io/docs into dist/docs ------------------
+      # --- Docs subpage: compile tuvl-io/tuvl-docs into dist/docs ------------------
       # Must run AFTER the vite build, which empties dist/ on every run.
       - name: Checkout docs source
         uses: actions/checkout@v4
         with:
-          repository: tuvl-io/docs
+          repository: tuvl-io/tuvl-docs
           # `main` is the deploy-gated branch that mirrors production docs
           # (see repo notes). Change here if the mirror should track a tag.
           ref: main
           path: docs-src
-          # github.token can read tuvl-io/docs if it is public. If it is
+          # github.token can read tuvl-io/tuvl-docs if it is public. If it is
           # private, add a repo-scoped PAT as the DOCS_CHECKOUT_TOKEN secret.
           token: ${{ secrets.DOCS_CHECKOUT_TOKEN || github.token }}
 
