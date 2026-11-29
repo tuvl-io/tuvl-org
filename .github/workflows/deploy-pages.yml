@@ -35,17 +35,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 10
+          version: 12
 
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
           cache: pnpm
 
       - name: Install dependencies
@@ -69,7 +69,7 @@ jobs:
       # --- Docs subpage: compile tuvl-io/tuvl-docs into dist/docs ------------------
       # Must run AFTER the vite build, which empties dist/ on every run.
       - name: Checkout docs source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: tuvl-io/tuvl-docs
           # `main` is the deploy-gated branch that mirrors production docs
@@ -114,12 +114,14 @@ jobs:
             printf ' files)\n'
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload Pages artefact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
+          # .well-known/ (security.txt and its PGP key) is left out without this
+          include-hidden-files: true
 
   deploy:
     name: Deploy to Pages

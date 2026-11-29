@@ -9,7 +9,7 @@ Maintained by [tuvl.io](https://tuvl.io).
 
 ## Run it locally
 
-You need Node.js 22 and [pnpm](https://pnpm.io/) 10.
+You need Node.js 26 and [pnpm](https://pnpm.io/) 12.
 
 ```bash
 pnpm install
