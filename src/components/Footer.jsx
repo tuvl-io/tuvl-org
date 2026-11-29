@@ -21,6 +21,8 @@ export default function Footer() {
           <a href="https://nest.tuvl.io" rel="noopener" target="_blank">Nest</a>
           <a href="https://github.com/tuvl-io/tuvl" rel="noopener" target="_blank">GitHub</a>
           <a href="https://discord.tuvl.io" rel="noopener" target="_blank">Discord</a>
+          <a href="https://tuvl.io/privacy/" rel="noopener">Privacy and Cookie Notice</a>
+          <a href="#" data-privacy-choices>Privacy choices</a>
         </nav>
         <div className="footer-contact">
           <div className="footer-contact-title">Contact</div>
