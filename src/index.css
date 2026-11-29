@@ -1,3 +1,8 @@
+/* fonts are served from this site: nothing is asked of a font service (licences in public/fonts) */
+@font-face { font-family: 'Geist'; src: url('/fonts/Geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Noto Sans Malayalam'; src: url('/fonts/NotoSansMalayalam.woff2') format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832; }
+
 /* tuvl.org — the Insight look: zinc neutrals, one cyan accent, Geist. Dark and light. */
 
 :root, :root[data-theme='light'] {
